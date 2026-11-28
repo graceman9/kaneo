@@ -50,7 +50,12 @@ export default function MobileProjectNav({
           />
         }
       >
-        <CurrentIcon className="size-4 shrink-0" />
+        <CurrentIcon
+          className="size-4 shrink-0"
+          style={
+            currentProject?.color ? { color: currentProject.color } : undefined
+          }
+        />
         <span className="truncate font-medium text-sm">
           {projectName ?? currentProject?.name}
         </span>
@@ -80,7 +85,12 @@ export default function MobileProjectNav({
                         : "text-muted-foreground hover:bg-accent hover:text-foreground",
                     )}
                   >
-                    <Icon className="size-4 shrink-0" />
+                    <Icon
+                      className="size-4 shrink-0"
+                      style={
+                        project.color ? { color: project.color } : undefined
+                      }
+                    />
                     <span className="flex-1 truncate">{project.name}</span>
                     {isCurrentProject && <Check className="size-4" />}
                   </button>

@@ -1184,7 +1184,10 @@
 			"moveDialogTitle": "Mover para outro espaço de trabalho?",
 			"moveTargetLabel": "Espaço de trabalho",
 			"moving": "Movendo...",
-			"tasksTitle": "Tarefas"
+			"tasksTitle": "Tarefas",
+			"colorHint": "Shown as a subtle marker next to the project name.",
+			"colorLabel": "Color",
+			"colorNone": "No color"
 		},
 		"projectIntegrations": {
 			"pageTitle": "Integrações",

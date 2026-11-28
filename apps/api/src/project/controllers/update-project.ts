@@ -18,6 +18,7 @@ async function updateProject(
   workspaceId: string,
   canShare: boolean,
   includeSubtasks?: boolean,
+  color?: string | null,
 ) {
   return db.transaction(async (tx) => {
     await tx.execute(
@@ -66,6 +67,8 @@ async function updateProject(
         description,
         isPublic,
         ...(includeSubtasks === undefined ? {} : { includeSubtasks }),
+        // Optional field: absent leaves the stored value, null clears it.
+        ...(color !== undefined ? { color } : {}),
       })
       .where(eq(projectTable.id, id))
       .returning();

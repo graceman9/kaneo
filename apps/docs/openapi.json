@@ -519,6 +519,12 @@
               "null"
             ]
           },
+          "color": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "description": {
             "type": [
               "string",
@@ -571,6 +577,7 @@
           "name",
           "slug",
           "icon",
+          "color",
           "description",
           "isPublic",
           "workspaceId",
@@ -877,6 +884,12 @@
               "null"
             ]
           },
+          "color": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "name": {
             "type": "string"
           },
@@ -920,6 +933,7 @@
           "backgroundVersion",
           "slug",
           "icon",
+          "color",
           "name",
           "description",
           "createdAt",
@@ -11157,6 +11171,13 @@
                   },
                   "includeSubtasks": {
                     "type": "boolean"
+                  },
+                  "color": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^#[0-9a-fA-F]{6}$"
                   }
                 },
                 "required": [

@@ -930,7 +930,10 @@
 			"moveDialogTitle": "Да се премести во друг работен простор?",
 			"moveTargetLabel": "Работен простор",
 			"moving": "Се преместува...",
-			"tasksTitle": "Задачи"
+			"tasksTitle": "Задачи",
+			"colorHint": "Shown as a subtle marker next to the project name.",
+			"colorLabel": "Color",
+			"colorNone": "No color"
 		},
 		"projectIntegrations": {
 			"pageTitle": "Интеграции",

@@ -6,6 +6,7 @@ import WorkspaceLayout from "@/components/common/workspace-layout";
 import PageTitle from "@/components/page-title";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import useGetProjects from "@/hooks/queries/project/use-get-projects";
 import useGlobalSearch from "@/hooks/queries/search/use-global-search";
 import { getPriorityIcon } from "@/lib/priority";
 
@@ -23,6 +24,11 @@ function SearchComponent() {
   const [debouncedQuery, setDebouncedQuery] = useState("");
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  const { data: projects = [] } = useGetProjects({ workspaceId });
+  const projectColors = useMemo(
+    () => new Map(projects.map((p) => [p.id, p.color])),
+    [projects],
+  );
   const { data, isLoading, isFetching } = useGlobalSearch({
     q: debouncedQuery,
     workspaceId,
@@ -122,53 +128,64 @@ function SearchComponent() {
                       count: data?.totalCount ?? results.length,
                     })}
                   </p>
-                  {results.map((result) => (
-                    <button
-                      key={result.id}
-                      type="button"
-                      onClick={() => {
-                        if (result.type === "task" && result.projectId) {
-                          navigate({
-                            to: "/dashboard/workspace/$workspaceId/project/$projectId/board",
-                            params: {
-                              workspaceId,
-                              projectId: result.projectId,
-                            },
-                            search: { taskId: result.id },
-                          });
-                        }
-                      }}
-                      className="w-full flex items-center gap-2.5 px-3 py-3 sm:gap-3 sm:px-4 rounded-lg border border-border bg-background hover:bg-accent/60 transition-colors text-left"
-                    >
-                      <div className="flex-shrink-0 first:[&_svg]:h-4 first:[&_svg]:w-4">
-                        {getPriorityIcon(result.priority ?? "")}
-                      </div>
+                  {results.map((result) => {
+                    const resultColor = result.projectId
+                      ? projectColors.get(result.projectId)
+                      : undefined;
+                    return (
+                      <button
+                        key={result.id}
+                        type="button"
+                        onClick={() => {
+                          if (result.type === "task" && result.projectId) {
+                            navigate({
+                              to: "/dashboard/workspace/$workspaceId/project/$projectId/board",
+                              params: {
+                                workspaceId,
+                                projectId: result.projectId,
+                              },
+                              search: { taskId: result.id },
+                            });
+                          }
+                        }}
+                        className="w-full flex items-center gap-2.5 px-3 py-3 sm:gap-3 sm:px-4 rounded-lg border border-border bg-background hover:bg-accent/60 transition-colors text-left"
+                      >
+                        <div className="flex-shrink-0 first:[&_svg]:h-4 first:[&_svg]:w-4">
+                          {getPriorityIcon(result.priority ?? "")}
+                        </div>
 
-                      {result.projectSlug && result.taskNumber && (
-                        <span className="text-xs font-mono text-muted-foreground flex-shrink-0">
-                          {result.projectSlug}-{result.taskNumber}
-                        </span>
-                      )}
+                        {result.projectSlug && result.taskNumber && (
+                          <span className="text-xs font-mono text-muted-foreground flex-shrink-0">
+                            {result.projectSlug}-{result.taskNumber}
+                          </span>
+                        )}
 
-                      <div className="flex-1 min-w-0">
-                        <span className="text-sm text-foreground truncate block">
-                          {result.title}
-                        </span>
-                      </div>
+                        <div className="flex-1 min-w-0">
+                          <span className="text-sm text-foreground truncate block">
+                            {result.title}
+                          </span>
+                        </div>
 
-                      {result.projectName && (
-                        <span className="hidden text-xs text-muted-foreground flex-shrink-0 sm:inline">
-                          {result.projectName}
-                        </span>
-                      )}
+                        {result.projectName && (
+                          <span className="hidden text-xs text-muted-foreground flex-shrink-0 sm:inline-flex items-center gap-1.5">
+                            {resultColor && (
+                              <span
+                                className="inline-block h-2 w-2 rounded-full"
+                                style={{ backgroundColor: resultColor }}
+                              />
+                            )}
+                            {result.projectName}
+                          </span>
+                        )}
 
-                      {result.status && (
-                        <span className="text-[10px] font-medium px-2 py-0.5 rounded border border-border bg-muted/55 text-muted-foreground flex-shrink-0">
-                          {result.status}
-                        </span>
-                      )}
-                    </button>
-                  ))}
+                        {result.status && (
+                          <span className="text-[10px] font-medium px-2 py-0.5 rounded border border-border bg-muted/55 text-muted-foreground flex-shrink-0">
+                            {result.status}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
                 </div>
               ) : (
                 <div className="text-center py-12">

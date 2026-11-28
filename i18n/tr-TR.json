@@ -930,7 +930,10 @@
 			"moveDialogTitle": "Başka bir çalışma alanına taşınsın mı?",
 			"moveTargetLabel": "Çalışma alanı",
 			"moving": "Taşınıyor...",
-			"tasksTitle": "Talepler"
+			"tasksTitle": "Talepler",
+			"colorHint": "Shown as a subtle marker next to the project name.",
+			"colorLabel": "Color",
+			"colorNone": "No color"
 		},
 		"projectIntegrations": {
 			"pageTitle": "Entegrasyonlar",

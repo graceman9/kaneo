@@ -284,7 +284,14 @@ export function NavProjects() {
                             onClick={() => handleProjectClick(project)}
                             {...boardHoverPrefetch(project.id)}
                           >
-                            <ProjectIcon aria-hidden="true" />
+                            <ProjectIcon
+                              aria-hidden="true"
+                              style={
+                                project.color
+                                  ? { color: project.color }
+                                  : undefined
+                              }
+                            />
                             <span className="min-w-0 flex-1 truncate">
                               {project.name}
                             </span>

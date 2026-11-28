@@ -7579,6 +7579,15 @@
 						"iconHint": {
 							"type": "string"
 						},
+						"colorLabel": {
+							"type": "string"
+						},
+						"colorHint": {
+							"type": "string"
+						},
+						"colorNone": {
+							"type": "string"
+						},
 						"pickIconTitle": {
 							"type": "string"
 						},
@@ -7737,6 +7746,9 @@
 						"projectInfoTitle",
 						"iconLabel",
 						"iconHint",
+						"colorLabel",
+						"colorHint",
+						"colorNone",
 						"pickIconTitle",
 						"searchIconsPlaceholder",
 						"projectNameLabel",

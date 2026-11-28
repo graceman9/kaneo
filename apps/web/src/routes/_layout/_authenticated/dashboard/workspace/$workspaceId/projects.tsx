@@ -427,7 +427,17 @@ function RouteComponent() {
                     >
                       <TableCell className="py-3">
                         <div className="flex items-center gap-3">
-                          <IconComponent className="w-5 h-5 text-muted-foreground" />
+                          <IconComponent
+                            className={cn(
+                              "w-5 h-5",
+                              !project.color && "text-muted-foreground",
+                            )}
+                            style={
+                              project.color
+                                ? { color: project.color }
+                                : undefined
+                            }
+                          />
                           <span className="font-medium">{project.name}</span>
                         </div>
                       </TableCell>

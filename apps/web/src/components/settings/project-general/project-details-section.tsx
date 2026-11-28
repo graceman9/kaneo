@@ -1,6 +1,7 @@
 import { type UseFormReturn, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { ProjectBackgroundRow } from "@/components/settings/project-general/project-background-row";
+import { ProjectColorPicker } from "@/components/settings/project-general/project-color-picker";
 import type { ProjectFormValues } from "@/components/settings/project-general/project-form-values";
 import { ProjectIconPicker } from "@/components/settings/project-general/project-icon-picker";
 import { SettingsCard } from "@/components/settings/settings-card";
@@ -26,6 +27,7 @@ export function ProjectDetailsSection({
   const { t } = useTranslation();
   const slug = useWatch({ control: form.control, name: "slug" });
   const icon = useWatch({ control: form.control, name: "icon" });
+  const color = useWatch({ control: form.control, name: "color" });
 
   return (
     <SettingsSection title={t("settings:projectGeneral.projectInfoTitle")}>
@@ -112,6 +114,21 @@ export function ProjectDetailsSection({
                 disabled={!canEdit}
                 onChange={(next) =>
                   form.setValue("icon", next, {
+                    shouldDirty: true,
+                    shouldValidate: true,
+                  })
+                }
+              />
+            </SettingsRow>
+            <SettingsRow
+              title={t("settings:projectGeneral.colorLabel")}
+              description={t("settings:projectGeneral.colorHint")}
+            >
+              <ProjectColorPicker
+                value={color}
+                disabled={!canEdit}
+                onChange={(next) =>
+                  form.setValue("color", next, {
                     shouldDirty: true,
                     shouldValidate: true,
                   })

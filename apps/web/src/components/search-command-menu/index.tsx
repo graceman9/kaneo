@@ -236,7 +236,9 @@ function SearchCommandMenu({ open, setOpen }: SearchCommandMenuProps) {
                           onMouseDown={(event) => event.preventDefault()}
                           onClick={() => handleRecentSearchSelect(recentQuery)}
                         >
-                          <span className="min-w-0 truncate">{recentQuery}</span>
+                          <span className="min-w-0 truncate">
+                            {recentQuery}
+                          </span>
                         </button>
                       ))}
                     </div>

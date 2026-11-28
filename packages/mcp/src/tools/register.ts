@@ -165,6 +165,11 @@ export function registerTools(
         slug: optionalNonEmptyString,
         description: z.string().optional(),
         isPublic: z.boolean().optional(),
+        color: z
+          .string()
+          .regex(/^#[0-9a-fA-F]{6}$/)
+          .nullable()
+          .optional(),
       }),
     },
     async (args) => {
@@ -204,8 +209,14 @@ export function registerTools(
             : typeof existing.isPublic === "boolean"
               ? existing.isPublic
               : false;
+        const color =
+          patch.color !== undefined
+            ? patch.color
+            : typeof existing.color === "string"
+              ? existing.color
+              : null;
 
-        const body = { name, icon, slug, description, isPublic };
+        const body = { name, icon, slug, description, isPublic, color };
 
         return client.json(`/api/project/${encodeURIComponent(id)}`, {
           method: "PUT",

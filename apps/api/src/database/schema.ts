@@ -511,6 +511,7 @@ export const projectTable = pgTable(
       }),
     slug: text("slug").notNull(),
     icon: text("icon").default("Layout"),
+    color: text("color"),
     name: text("name").notNull(),
     description: text("description"),
     createdAt: timestamp("created_at", { mode: "date" })

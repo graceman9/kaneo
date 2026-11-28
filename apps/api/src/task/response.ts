@@ -152,6 +152,7 @@ export const boardSchema = z
         name: z.string(),
         slug: z.string(),
         icon: z.string().nullable(),
+        color: z.string().nullable(),
         description: z.string().nullable(),
         descriptionDeferred: z.boolean().optional().openapi({
           description:

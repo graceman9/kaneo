@@ -17,5 +17,10 @@ export function createProjectFormSchema(t: TFunction) {
     icon: z
       .string()
       .min(1, t("settings:projectGeneral.validation.iconRequired")),
+    color: z
+      .string()
+      .regex(/^#[0-9a-fA-F]{6}$/)
+      .nullable()
+      .optional(),
   });
 }

@@ -457,6 +457,7 @@ async function getTasksPage(
       name: project.name,
       slug: project.slug,
       icon: project.icon,
+      color: project.color,
       description: project.description,
       descriptionDeferred: project.descriptionDeferred,
       isPublic: project.isPublic,

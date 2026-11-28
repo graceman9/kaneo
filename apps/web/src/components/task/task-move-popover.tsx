@@ -102,7 +102,14 @@ export default function TaskMovePopover({
               return {
                 value: project.id,
                 label: project.name,
-                icon: <ProjectIcon className="text-muted-foreground" />,
+                icon: (
+                  <ProjectIcon
+                    className={
+                      project.color ? undefined : "text-muted-foreground"
+                    }
+                    style={project.color ? { color: project.color } : undefined}
+                  />
+                ),
               };
             })}
             onSelect={(id) => void pickProject(id)}

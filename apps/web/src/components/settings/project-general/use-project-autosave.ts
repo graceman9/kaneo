@@ -44,6 +44,7 @@ export function useProjectAutosave({
       slug: project?.slug || "",
       description: project?.description || "",
       icon: project?.icon || "Layout",
+      color: project?.color ?? null,
       includeSubtasks: project?.includeSubtasks ?? true,
     },
   });
@@ -61,6 +62,7 @@ export function useProjectAutosave({
       slug: project.slug || "",
       description: project.description || "",
       icon: project.icon || "Layout",
+      color: project.color ?? null,
       includeSubtasks: project.includeSubtasks ?? true,
     };
     lastSavedRef.current = normalizeProjectValues(nextValues);
@@ -119,6 +121,7 @@ export function useProjectAutosave({
               ? normalizedData.icon
               : (baseline?.icon ?? project.icon ?? "Layout"),
             isPublic: !!project.isPublic,
+            ...(changes.color ? { color: normalizedData.color } : {}),
             ...(changes.includeSubtasks
               ? { includeSubtasks: normalizedData.includeSubtasks }
               : {}),
@@ -142,6 +145,7 @@ export function useProjectAutosave({
             slug: updatedProject.slug,
             description: updatedProject.description ?? "",
             icon: updatedProject.icon ?? "Layout",
+            color: updatedProject.color ?? null,
             includeSubtasks: updatedProject.includeSubtasks ?? true,
           });
           form.reset(savedValues);

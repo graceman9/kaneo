@@ -3,6 +3,7 @@ export type ProjectFormValues = {
   slug: string;
   description?: string;
   icon: string;
+  color?: string | null;
   includeSubtasks?: boolean;
 };
 
@@ -11,6 +12,7 @@ export type NormalizedProjectValues = {
   slug: string;
   description: string;
   icon: string;
+  color: string | null;
   includeSubtasks?: boolean;
 };
 
@@ -27,6 +29,7 @@ export function normalizeProjectValues(
     slug: data.slug.trim(),
     description: (data.description ?? "").trim(),
     icon: data.icon || "Layout",
+    color: data.color ?? null,
     includeSubtasks: data.includeSubtasks ?? true,
   };
 }
@@ -40,6 +43,7 @@ export function getProjectFieldChanges(
     slug: last?.slug !== next.slug,
     description: last?.description !== next.description,
     icon: last?.icon !== next.icon,
+    color: last?.color !== next.color,
     includeSubtasks:
       (last?.includeSubtasks ?? true) !== (next.includeSubtasks ?? true),
   };

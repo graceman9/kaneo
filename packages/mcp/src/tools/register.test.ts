@@ -324,6 +324,7 @@ describe("registerTools", () => {
       slug: "roadmap",
       description: "",
       isPublic: false,
+      color: null,
     });
     expect(result?.isError).toBe(false);
   });

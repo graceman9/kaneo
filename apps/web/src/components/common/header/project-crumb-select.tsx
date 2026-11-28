@@ -29,6 +29,7 @@ export default function ProjectCrumbSelect({
 }: ProjectCrumbSelectProps) {
   const { t } = useTranslation();
   const { data: projects = [] } = useGetProjects({ workspaceId });
+  const currentColor = projects.find((p) => p.id === projectId)?.color;
 
   return (
     <DropdownMenu>
@@ -41,6 +42,12 @@ export default function ProjectCrumbSelect({
           />
         }
       >
+        {currentColor && (
+          <span
+            className="inline-block h-2 w-2 shrink-0 rounded-full"
+            style={{ backgroundColor: currentColor }}
+          />
+        )}
         <span className="truncate text-left">
           {projectName || t("settings:projectSwitcher.selectProject")}
         </span>
@@ -63,6 +70,12 @@ export default function ProjectCrumbSelect({
                   onClick={() => onSelectProject(project.id)}
                   className="h-8 gap-2 text-sm"
                 >
+                  {project.color && (
+                    <span
+                      className="inline-block h-2 w-2 shrink-0 rounded-full"
+                      style={{ backgroundColor: project.color }}
+                    />
+                  )}
                   <span className="truncate">{project.name}</span>
                 </DropdownMenuItem>
               );

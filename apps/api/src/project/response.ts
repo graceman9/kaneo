@@ -12,6 +12,7 @@ export const projectSchema = z
       description: "Short prefix used in task identifiers, e.g. KAN-12.",
     }),
     icon: z.string().nullable(),
+    color: z.string().nullable(),
     name: z.string(),
     description: z.string().nullable(),
     createdAt: responseTimestamp,

@@ -19,6 +19,7 @@ describe("normalizeProjectValues", () => {
       slug: "WEB",
       description: "",
       icon: "Layout",
+      color: null,
       includeSubtasks: true,
     });
   });
@@ -30,6 +31,7 @@ describe("getProjectFieldChanges", () => {
     slug: "WEB",
     description: "",
     icon: "Layout",
+    color: null,
   };
 
   it("reports no changes for identical values", () => {
@@ -43,6 +45,7 @@ describe("getProjectFieldChanges", () => {
       slug: true,
       description: false,
       icon: false,
+      color: false,
       includeSubtasks: false,
     });
   });
