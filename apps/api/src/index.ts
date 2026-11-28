@@ -114,6 +114,7 @@ import { clientIpMiddleware } from "./utils/client-ip";
 import { runCustomOAuthCallback } from "./utils/custom-oauth-sign-in";
 import { migrateApiKeyReferenceId } from "./utils/migrate-apikey-reference-id";
 import { migrateNotificationPreferencesSchema } from "./utils/migrate-notification-preferences-schema";
+import { reconcileLegacyProjectColorMigration } from "./utils/reconcile-legacy-project-color-migration";
 import { migrateSessionColumn } from "./utils/migrate-session-column";
 import { migrateWorkspaceUserEmail } from "./utils/migrate-workspace-user-email";
 import { normalizeApiServerUrl } from "./utils/openapi-spec";
@@ -1059,6 +1060,7 @@ export async function runStartupTasks() {
     runStartupMigrations: async () => {
       await migrateWorkspaceUserEmail();
       await migrateSessionColumn();
+      await reconcileLegacyProjectColorMigration();
 
       console.log("🔄 Migrating database...");
       await migrate(getDatabase(), {
