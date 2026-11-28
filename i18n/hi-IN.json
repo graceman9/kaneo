@@ -2937,6 +2937,7 @@
 		"search": {
 			"inputPlaceholder": "कार्य, प्रोजेक्ट, टिप्पणियाँ खोजें...",
 			"minCharsHint": "खोजने के लिए कम से कम 3 अक्षर टाइप करें",
+			"recentSearches": "हाल की खोजें",
 			"groups": {
 				"task": "कार्य",
 				"project": "प्रोजेक्ट",

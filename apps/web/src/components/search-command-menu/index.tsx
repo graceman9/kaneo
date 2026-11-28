@@ -10,6 +10,8 @@ import {
 } from "lucide-react";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useAuth } from "@/components/providers/auth-provider/hooks/use-auth";
+import { badgeVariants } from "@/components/ui/badge";
 import {
   Command,
   CommandCollection,
@@ -26,6 +28,8 @@ import {
 } from "@/components/ui/command";
 import useGlobalSearch from "@/hooks/queries/search/use-global-search";
 import useActiveWorkspace from "@/hooks/queries/workspace/use-active-workspace";
+import { useRecentSearches } from "@/hooks/use-recent-searches";
+import { cn } from "@/lib/cn";
 
 type SearchResultItem = {
   id: string;
@@ -56,6 +60,8 @@ function SearchCommandMenu({ open, setOpen }: SearchCommandMenuProps) {
   const { t } = useTranslation();
   const [query, setQuery] = useState("");
   const { data: workspace } = useActiveWorkspace();
+  const { user } = useAuth();
+  const { recentSearches, addRecentSearch } = useRecentSearches(user?.id);
   const navigate = useNavigate();
 
   const searchEnabled = query.trim().length >= 3;
@@ -73,7 +79,21 @@ function SearchCommandMenu({ open, setOpen }: SearchCommandMenuProps) {
     }
   }, [open]);
 
+  const handleOpenChange = (nextOpen: boolean) => {
+    if (!nextOpen) {
+      addRecentSearch(query);
+    }
+
+    setOpen(nextOpen);
+  };
+
+  const handleRecentSearchSelect = (recentQuery: string) => {
+    addRecentSearch(recentQuery);
+    setQuery(recentQuery);
+  };
+
   const handleSelect = (item: SearchResultItem) => {
+    addRecentSearch(query);
     setOpen(false);
     setQuery("");
 
@@ -181,7 +201,7 @@ function SearchCommandMenu({ open, setOpen }: SearchCommandMenuProps) {
   }, [searchEnabled, searchResults?.results, t]);
 
   return (
-    <CommandDialog open={open} onOpenChange={setOpen}>
+    <CommandDialog open={open} onOpenChange={handleOpenChange}>
       <CommandDialogPopup instant>
         <Command items={groupedItems} filter={null}>
           <CommandInput
@@ -198,6 +218,30 @@ function SearchCommandMenu({ open, setOpen }: SearchCommandMenuProps) {
                     ? t("navigation:commandPalette.empty")
                     : t("navigation:search.minCharsHint")}
                 </p>
+                {!searchEnabled && recentSearches.length > 0 ? (
+                  <div className="mt-5 px-4">
+                    <p className="mb-2 text-xs font-medium text-muted-foreground/80">
+                      {t("navigation:search.recentSearches")}
+                    </p>
+                    <div className="flex flex-wrap justify-center gap-1.5">
+                      {recentSearches.map((recentQuery) => (
+                        <button
+                          key={recentQuery}
+                          type="button"
+                          title={recentQuery}
+                          className={cn(
+                            badgeVariants({ variant: "outline", size: "lg" }),
+                            "max-w-52 cursor-pointer",
+                          )}
+                          onMouseDown={(event) => event.preventDefault()}
+                          onClick={() => handleRecentSearchSelect(recentQuery)}
+                        >
+                          <span className="min-w-0 truncate">{recentQuery}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
               </div>
             </CommandEmpty>
             <CommandList>

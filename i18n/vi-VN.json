@@ -2888,6 +2888,7 @@
 		"search": {
 			"inputPlaceholder": "Tìm công việc, dự án, bình luận...",
 			"minCharsHint": "Nhập ít nhất 3 ký tự để tìm kiếm",
+			"recentSearches": "Tìm kiếm gần đây",
 			"groups": {
 				"task": "Công việc",
 				"project": "Dự án",

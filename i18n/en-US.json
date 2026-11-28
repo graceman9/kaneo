@@ -2937,6 +2937,7 @@
 		"search": {
 			"inputPlaceholder": "Search tasks, projects, comments...",
 			"minCharsHint": "Type at least 3 characters to search",
+			"recentSearches": "Recent searches",
 			"groups": {
 				"task": "Tasks",
 				"project": "Projects",

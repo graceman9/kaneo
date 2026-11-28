@@ -2888,6 +2888,7 @@
 		"search": {
 			"inputPlaceholder": "작업, 프로젝트, 댓글 검색...",
 			"minCharsHint": "검색하려면 3자 이상 입력하세요",
+			"recentSearches": "최근 검색",
 			"groups": {
 				"task": "작업",
 				"project": "프로젝트",

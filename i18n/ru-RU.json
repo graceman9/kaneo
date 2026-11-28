@@ -3043,6 +3043,7 @@
 		"search": {
 			"inputPlaceholder": "Поиск задач, проектов, комментариев...",
 			"minCharsHint": "Введите минимум 3 символа для поиска",
+			"recentSearches": "Недавние поиски",
 			"groups": {
 				"task": "Задачи",
 				"project": "Проекты",

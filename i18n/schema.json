@@ -12043,6 +12043,9 @@
 						"minCharsHint": {
 							"type": "string"
 						},
+						"recentSearches": {
+							"type": "string"
+						},
 						"groups": {
 							"type": "object",
 							"additionalProperties": false,
@@ -12076,7 +12079,12 @@
 							]
 						}
 					},
-					"required": ["inputPlaceholder", "minCharsHint", "groups"]
+					"required": [
+						"inputPlaceholder",
+						"minCharsHint",
+						"recentSearches",
+						"groups"
+					]
 				},
 				"settingsLayout": {
 					"type": "object",

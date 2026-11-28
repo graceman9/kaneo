@@ -2888,6 +2888,7 @@
 		"search": {
 			"inputPlaceholder": "Cari tugas, proyek, komentar...",
 			"minCharsHint": "Ketik minimal 3 karakter untuk mencari",
+			"recentSearches": "Pencarian terbaru",
 			"groups": {
 				"task": "Tugas",
 				"project": "Proyek",

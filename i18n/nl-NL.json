@@ -2937,6 +2937,7 @@
 		"search": {
 			"inputPlaceholder": "Zoek taken, projecten, reacties...",
 			"minCharsHint": "Typ minimaal 3 tekens om te zoeken",
+			"recentSearches": "Recente zoekopdrachten",
 			"groups": {
 				"task": "Taken",
 				"project": "Projecten",

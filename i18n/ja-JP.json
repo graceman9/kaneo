@@ -2888,6 +2888,7 @@
 		"search": {
 			"inputPlaceholder": "タスク、プロジェクト、コメントを検索...",
 			"minCharsHint": "検索するには3文字以上入力してください",
+			"recentSearches": "最近の検索",
 			"groups": {
 				"task": "タスク",
 				"project": "プロジェクト",

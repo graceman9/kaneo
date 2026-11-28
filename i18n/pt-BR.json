@@ -2986,6 +2986,7 @@
 		"search": {
 			"inputPlaceholder": "Buscar tarefas, projetos, comentários...",
 			"minCharsHint": "Digite pelo menos 3 caracteres para buscar",
+			"recentSearches": "Pesquisas recentes",
 			"groups": {
 				"task": "Tarefas",
 				"project": "Projetos",
