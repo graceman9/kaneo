@@ -12,6 +12,7 @@ const sentryAuthToken = process.env.SENTRY_AUTH_TOKEN;
 const sentryOrg = process.env.SENTRY_ORG;
 const sentryProject = process.env.SENTRY_PROJECT;
 const uploadSourceMaps = Boolean(sentryAuthToken && sentryOrg && sentryProject);
+const appVersion = process.env.KANEO_VERSION || packageJson.version;
 
 export default defineConfig({
   run: {
@@ -43,7 +44,7 @@ export default defineConfig({
     },
   },
   define: {
-    __APP_VERSION__: JSON.stringify(packageJson.version),
+    __APP_VERSION__: JSON.stringify(appVersion),
   },
   base: "/",
   plugins: lazyPlugins(() => [
@@ -63,7 +64,7 @@ export default defineConfig({
             authToken: sentryAuthToken,
             org: sentryOrg,
             project: sentryProject,
-            release: { name: packageJson.version },
+            release: { name: appVersion },
             sourcemaps: { filesToDeleteAfterUpload: ["./dist/**/*.map"] },
           }),
         ]
