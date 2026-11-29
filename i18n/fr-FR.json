@@ -2990,6 +2990,7 @@
 			"inputPlaceholder": "Rechercher des tâches, projets, commentaires...",
 			"minCharsHint": "Tapez au moins 3 caractères pour rechercher",
 			"recentSearches": "Recherches récentes",
+			"searching": "Recherche...",
 			"groups": {
 				"task": "Tâches",
 				"project": "Projets",

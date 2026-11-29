@@ -2941,6 +2941,7 @@
 			"inputPlaceholder": "Aufgaben, Projekte, Kommentare suchen...",
 			"minCharsHint": "Gib mindestens 3 Zeichen ein, um zu suchen",
 			"recentSearches": "Letzte Suchanfragen",
+			"searching": "Suchen...",
 			"groups": {
 				"task": "Aufgaben",
 				"project": "Projekte",

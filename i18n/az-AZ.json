@@ -2941,6 +2941,7 @@
 			"inputPlaceholder": "Tapşırıqları, layihələri və şərhləri axtar...",
 			"minCharsHint": "Axtarış üçün ən azı 3 simvol daxil edin",
 			"recentSearches": "Son axtarışlar",
+			"searching": "Axtarılır...",
 			"groups": {
 				"task": "Tapşırıqlar",
 				"project": "Layihələr",

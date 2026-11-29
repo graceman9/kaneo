@@ -162,6 +162,8 @@ async function globalSearch(params: SearchParams): Promise<{
   const shortIdMatch = query.normalize("NFKC").match(TASK_SHORT_ID_PATTERN);
 
   const shortIdNumber = Number(shortIdMatch?.[2]);
+  const bareTaskNumberMatch = query.trim().match(/^\d+$/);
+  const bareTaskNumber = Number(bareTaskNumberMatch?.[0]);
 
   if (type === "all" || type === "tasks") {
     const seenTaskIds = new Set<string>();
@@ -230,6 +232,69 @@ async function globalSearch(params: SearchParams): Promise<{
           userName: task.userName || undefined,
           createdAt: task.createdAt,
           relevanceScore: 10, // Highest relevance for exact short-id match
+          taskNumber: task.taskNumber || undefined,
+          priority: task.priority || undefined,
+          status: task.status,
+        });
+      }
+    }
+
+    if (
+      bareTaskNumberMatch &&
+      Number.isSafeInteger(bareTaskNumber) &&
+      bareTaskNumber > 0 &&
+      bareTaskNumber <= 2_147_483_647
+    ) {
+      const numberedTasks = await db
+        .select({
+          id: taskTable.id,
+          title: taskTable.title,
+          description: taskTable.description,
+          projectId: taskTable.projectId,
+          projectName: projectTable.name,
+          projectSlug: projectTable.slug,
+          workspaceId: projectTable.workspaceId,
+          workspaceName: workspaceTable.name,
+          userId: taskTable.userId,
+          userName: userTable.name,
+          createdAt: taskTable.createdAt,
+          taskNumber: taskTable.number,
+          priority: taskTable.priority,
+          status: taskTable.status,
+        })
+        .from(taskTable)
+        .leftJoin(projectTable, eq(taskTable.projectId, projectTable.id))
+        .leftJoin(
+          workspaceTable,
+          eq(projectTable.workspaceId, workspaceTable.id),
+        )
+        .leftJoin(userTable, eq(taskTable.userId, userTable.id))
+        .where(
+          and(
+            workspaceFilter,
+            projectId ? eq(taskTable.projectId, projectId) : undefined,
+            eq(taskTable.number, bareTaskNumber),
+          ),
+        )
+        .orderBy(desc(taskTable.createdAt))
+        .limit(limit);
+
+      for (const task of numberedTasks) {
+        seenTaskIds.add(task.id);
+        results.push({
+          id: task.id,
+          type: "task",
+          title: task.title,
+          description: task.description || undefined,
+          projectId: task.projectId,
+          projectName: task.projectName || undefined,
+          projectSlug: task.projectSlug || undefined,
+          workspaceId: task.workspaceId || undefined,
+          workspaceName: task.workspaceName || undefined,
+          userId: task.userId || undefined,
+          userName: task.userName || undefined,
+          createdAt: task.createdAt,
+          relevanceScore: 9,
           taskNumber: task.taskNumber || undefined,
           priority: task.priority || undefined,
           status: task.status,

@@ -2892,6 +2892,7 @@
 			"inputPlaceholder": "搜索任务、项目、评论…",
 			"minCharsHint": "输入至少 3 个字符开始搜索",
 			"recentSearches": "最近搜索",
+			"searching": "正在搜索...",
 			"groups": {
 				"task": "任务",
 				"project": "项目",

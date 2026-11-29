@@ -2892,6 +2892,7 @@
 			"inputPlaceholder": "搜尋任務、專案、留言...",
 			"minCharsHint": "請至少輸入 3 個字元再搜尋",
 			"recentSearches": "最近搜尋",
+			"searching": "正在搜尋...",
 			"groups": {
 				"task": "任務",
 				"project": "專案",

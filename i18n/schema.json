@@ -12058,6 +12058,9 @@
 						"recentSearches": {
 							"type": "string"
 						},
+						"searching": {
+							"type": "string"
+						},
 						"groups": {
 							"type": "object",
 							"additionalProperties": false,
@@ -12095,6 +12098,7 @@
 						"inputPlaceholder",
 						"minCharsHint",
 						"recentSearches",
+						"searching",
 						"groups"
 					]
 				},

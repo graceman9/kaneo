@@ -630,6 +630,7 @@
 			"inputPlaceholder": "Szukaj zadań, projektów i komentarzy...",
 			"minCharsHint": "Wpisz co najmniej 3 znaki, aby wyszukać",
 			"recentSearches": "Ostatnie wyszukiwania",
+			"searching": "Wyszukiwanie...",
 			"groups": {
 				"task": "Zadania",
 				"project": "Projekty",

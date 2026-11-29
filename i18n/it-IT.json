@@ -2990,6 +2990,7 @@
 			"inputPlaceholder": "Cerca attività, progetti, commenti...",
 			"minCharsHint": "Digita almeno 3 caratteri per cercare",
 			"recentSearches": "Ricerche recenti",
+			"searching": "Ricerca in corso...",
 			"groups": {
 				"task": "Attività",
 				"project": "Progetti",

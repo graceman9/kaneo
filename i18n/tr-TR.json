@@ -2941,6 +2941,7 @@
 			"inputPlaceholder": "Talep, proje, yorum ara...",
 			"minCharsHint": "Aramak için en az 3 karakter yazın",
 			"recentSearches": "Son aramalar",
+			"searching": "Aranıyor...",
 			"groups": {
 				"task": "Talepler",
 				"project": "Projeler",

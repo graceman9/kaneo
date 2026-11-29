@@ -24,8 +24,10 @@ const searchResults = {
   ],
 };
 
+const searchState = vi.hoisted(() => ({ isFetching: false }));
+
 vi.mock("@/hooks/queries/search/use-global-search", () => ({
-  default: () => ({ data: searchResults }),
+  default: () => ({ data: searchResults, isFetching: searchState.isFetching }),
 }));
 
 vi.mock("@/hooks/queries/workspace/use-active-workspace", () => ({
@@ -39,6 +41,7 @@ vi.mock("@/hooks/use-keyboard-shortcuts", () => ({
 
 describe("SearchCommandMenu", () => {
   afterEach(() => {
+    searchState.isFetching = false;
     cleanup();
   });
 
@@ -54,5 +57,35 @@ describe("SearchCommandMenu", () => {
       await screen.findByText("Collect the weekly report list"),
     ).toBeInTheDocument();
     expect(screen.getByText("Rewrite the workflow note")).toBeInTheDocument();
+    expect(screen.getByText("FF-12")).toBeInTheDocument();
+    expect(screen.getByText("PER-23")).toBeInTheDocument();
+  });
+
+  it("shows results for a bare task number shorter than three characters", async () => {
+    render(<SearchCommandMenu open setOpen={vi.fn()} />);
+
+    fireEvent.change(
+      screen.getByPlaceholderText("navigation:search.inputPlaceholder"),
+      { target: { value: "12" } },
+    );
+
+    expect(
+      await screen.findByText("Collect the weekly report list"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("FF-12")).toBeInTheDocument();
+  });
+
+  it("shows a loading indicator while a numeric search is running", () => {
+    searchState.isFetching = true;
+    render(<SearchCommandMenu open setOpen={vi.fn()} />);
+
+    fireEvent.change(
+      screen.getByPlaceholderText("navigation:search.inputPlaceholder"),
+      { target: { value: "12" } },
+    );
+
+    expect(
+      screen.getByText("navigation:search.searching", { selector: "span" }),
+    ).toBeInTheDocument();
   });
 });

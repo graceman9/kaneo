@@ -26,6 +26,7 @@ import {
   CommandPanel,
   CommandSeparator,
 } from "@/components/ui/command";
+import { Spinner } from "@/components/ui/spinner";
 import useGlobalSearch from "@/hooks/queries/search/use-global-search";
 import useActiveWorkspace from "@/hooks/queries/workspace/use-active-workspace";
 import { useRecentSearches } from "@/hooks/use-recent-searches";
@@ -56,6 +57,20 @@ type SearchCommandMenuProps = {
   setOpen: (open: boolean) => void;
 };
 
+function getTaskKey(item: SearchResultItem) {
+  if (
+    (item.type !== "task" &&
+      item.type !== "comment" &&
+      item.type !== "activity") ||
+    !item.projectSlug ||
+    item.taskNumber == null
+  ) {
+    return undefined;
+  }
+
+  return `${item.projectSlug}-${item.taskNumber}`;
+}
+
 function SearchCommandMenu({ open, setOpen }: SearchCommandMenuProps) {
   const { t } = useTranslation();
   const [query, setQuery] = useState("");
@@ -64,14 +79,19 @@ function SearchCommandMenu({ open, setOpen }: SearchCommandMenuProps) {
   const { recentSearches, addRecentSearch } = useRecentSearches(user?.id);
   const navigate = useNavigate();
 
-  const searchEnabled = query.trim().length >= 3;
+  const trimmedQuery = query.trim();
+  const isBareTaskNumber = /^\d+$/.test(trimmedQuery);
+  const searchEnabled = isBareTaskNumber
+    ? trimmedQuery.length > 0
+    : trimmedQuery.length >= 3;
 
-  const { data: searchResults } = useGlobalSearch({
+  const { data: searchResults, isFetching } = useGlobalSearch({
     q: query,
     type: "all",
     workspaceId: workspace?.id,
     limit: 20,
   });
+  const isSearching = searchEnabled && isFetching;
 
   useEffect(() => {
     if (!open) {
@@ -206,17 +226,36 @@ function SearchCommandMenu({ open, setOpen }: SearchCommandMenuProps) {
         <Command items={groupedItems} filter={null}>
           <CommandInput
             placeholder={t("navigation:search.inputPlaceholder")}
+            startAddon={
+              isSearching ? (
+                <Spinner aria-label={t("navigation:search.searching")} />
+              ) : (
+                <Search />
+              )
+            }
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
+          <span aria-live="polite" className="sr-only">
+            {isSearching ? t("navigation:search.searching") : ""}
+          </span>
           <CommandPanel>
             <CommandEmpty>
               <div className="text-center py-6">
-                <Search className="h-8 w-8 mx-auto mb-2 text-muted-foreground" />
+                {isSearching ? (
+                  <Spinner
+                    aria-label={t("navigation:search.searching")}
+                    className="h-8 w-8 mx-auto mb-2 text-muted-foreground"
+                  />
+                ) : (
+                  <Search className="h-8 w-8 mx-auto mb-2 text-muted-foreground" />
+                )}
                 <p className="text-sm text-muted-foreground">
-                  {searchEnabled
-                    ? t("navigation:commandPalette.empty")
-                    : t("navigation:search.minCharsHint")}
+                  {isSearching
+                    ? t("navigation:search.searching")
+                    : searchEnabled
+                      ? t("navigation:commandPalette.empty")
+                      : t("navigation:search.minCharsHint")}
                 </p>
                 {!searchEnabled && recentSearches.length > 0 ? (
                   <div className="mt-5 px-4">
@@ -254,10 +293,11 @@ function SearchCommandMenu({ open, setOpen }: SearchCommandMenuProps) {
                     <CommandCollection>
                       {(item: SearchResultItem) => {
                         const Icon = getItemIcon(item.type);
+                        const taskKey = getTaskKey(item);
                         return (
                           <CommandItem
                             key={`${item.type}-${item.id}`}
-                            value={`${item.title} ${item.description || ""} ${item.type} ${item.id}`}
+                            value={`${taskKey || ""} ${item.title} ${item.description || ""} ${item.type} ${item.id}`}
                             onClick={() => handleSelect(item)}
                             className="flex items-start gap-3 py-3"
                             aria-label={`${item.type}: ${item.title}`}
@@ -267,8 +307,15 @@ function SearchCommandMenu({ open, setOpen }: SearchCommandMenuProps) {
                               aria-hidden="true"
                             />
                             <div className="flex-1 min-w-0">
-                              <div className="font-medium text-sm truncate">
-                                {item.title}
+                              <div className="flex min-w-0 items-center gap-2">
+                                {taskKey ? (
+                                  <span className="shrink-0 rounded-md bg-muted px-1.5 py-0.5 font-mono text-[11px] leading-none text-muted-foreground">
+                                    {taskKey}
+                                  </span>
+                                ) : null}
+                                <div className="min-w-0 truncate font-medium text-sm">
+                                  {item.title}
+                                </div>
                               </div>
                               {item.description && (
                                 <div className="text-xs text-muted-foreground truncate mt-1">
