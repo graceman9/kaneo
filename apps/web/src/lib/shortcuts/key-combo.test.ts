@@ -98,6 +98,18 @@ describe("matchesCombo", () => {
     ).toBe(true);
   });
 
+  it("matches slash by its physical key in Cyrillic layouts", () => {
+    expect(matchesCombo(parseCombo("/"), event(".", "Slash"), true)).toBe(true);
+    expect(matchesCombo(parseCombo("/"), event("ю", "Slash"), true)).toBe(true);
+    expect(
+      matchesCombo(
+        parseCombo("/"),
+        event(",", "Slash", { shiftKey: true }),
+        true,
+      ),
+    ).toBe(false);
+  });
+
   it("lets symbol bindings ignore the Shift needed to type them", () => {
     expect(
       matchesCombo(

@@ -100,6 +100,12 @@ describe("shortcut registry", () => {
     expect(task).toHaveBeenCalledTimes(2);
   });
 
+  it("runs slash shortcuts from the physical slash key in Cyrillic layouts", () => {
+    const { handler } = add("/");
+    press(".", "Slash");
+    expect(handler).toHaveBeenCalledTimes(1);
+  });
+
   it("ignores plain keys while typing unless allowed", () => {
     document.body.innerHTML = "<input /><div contenteditable='true'></div>";
     const input = document.querySelector("input") as Element;

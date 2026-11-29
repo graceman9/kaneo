@@ -71,10 +71,7 @@ export function matchesCombo(
 
   const typed = eventKey(event);
   if (event.shiftKey === combo.shift) {
-    return (
-      typed === combo.key ||
-      (event.shiftKey && codeKey(event.code) === combo.key)
-    );
+    return typed === combo.key || codeKey(event.code) === combo.key;
   }
   return (
     !combo.shift &&
